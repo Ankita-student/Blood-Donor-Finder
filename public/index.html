@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find blood donors near you and become a blood donor.">
+    <title>Blood Donor Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo" data-view="search">
+        <span class="logo-icon">♥</span> Blood Donor Finder
+    </a>
+
+    <nav>
+        <button data-view="search">Find Donors</button>
+        <button data-view="register" class="guest">Become a Donor</button>
+        <button data-view="login" class="guest">Login</button>
+        <button data-view="profile" class="member" hidden>My Profile</button>
+        <button id="logout" class="member" hidden>Logout</button>
+    </nav>
+</header>
+
+<main>
+    <div id="msg" role="status" aria-live="polite"></div>
+
+    <!-- SEARCH SECTION -->
+    <section id="search">
+        <div class="hero">
+            <span class="eyebrow">DONATE BLOOD • SAVE LIVES</span>
+            <h1>Every drop counts.<br>Be someone's <span>lifesaver.</span></h1>
+            <p>Find available blood donors in your city and help save lives.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Find Blood Donors</h2>
+            <p>Select the blood group you need.</p>
+
+            <form id="searchForm">
+                <div id="groups" class="blood-groups"></div>
+
+                <label>
+                    City
+                    <input
+                        type="text"
+                        name="city"
+                        placeholder="Enter city name (optional)"
+                    >
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" name="compatible" checked>
+                    Include compatible blood groups
+                </label>
+
+                <button type="submit" class="primary">
+                    Search Available Donors
+                </button>
+            </form>
+        </div>
+
+        <div class="results-section">
+            <h2>Available Donors</h2>
+            <ul id="results"></ul>
+        </div>
+
+        <p class="note">
+            Important: Blood compatibility must always be confirmed by a
+            qualified hospital or blood bank. This website is not a medical
+            matching service. In an emergency, contact a hospital immediately.
+        </p>
+    </section>
+
+    <!-- REGISTER SECTION -->
+    <section id="register" hidden>
+        <div class="panel">
+            <h1>Become a Blood Donor</h1>
+            <p>Register today and help someone in need.</p>
+
+            <form id="registerForm">
+
+                <label>
+                    Full Name
+                    <input name="name" type="text" required maxlength="80">
+                </label>
+
+                <label>
+                    Email Address
+                    <input name="email" type="email" required>
+                </label>
+
+                <label>
+                    Password
+                    <input
+                        name="password"
+                        type="password"
+                        minlength="8"
+                        required
+                        autocomplete="new-password"
+                    >
+                </label>
+
+                <label>
+                    Phone Number
+                    <input
+                        name="phone"
+                        type="tel"
+                        required
+                        maxlength="20"
+                        placeholder="Enter phone number"
+                    >
+                </label>
+
+                <label>
+                    Blood Group
+                    <select name="blood_group" required>
+                        <option value="">Select Blood Group</option>
+                    </select>
+                </label>
+
+                <label>
+                    City
+                    <input name="city" type="text" required maxlength="80">
+                </label>
+
+                <label>
+                    Age
+                    <input name="age" type="number" min="18" max="65" required>
+                </label>
+
+                <label>
+                    Last Donation Date (Optional)
+                    <input name="last_donation" type="date">
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" name="consent" required>
+                    I agree to display my name, city and blood group in donor search.
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" name="share_phone">
+                    I allow my phone number to be displayed to logged-in members.
+                </label>
+
+                <button type="submit" class="primary">Create Donor Account</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <section id="login" hidden>
+        <div class="panel">
+            <h1>Welcome Back</h1>
+            <p>Login to your donor account.</p>
+
+            <form id="loginForm">
+                <label>
+                    Email Address
+                    <input name="email" type="email" required autocomplete="email">
+                </label>
+
+                <label>
+                    Password
+                    <input
+                        name="password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </label>
+
+                <button type="submit" class="primary">Login</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section id="profile" hidden>
+        <div class="panel">
+            <h1 id="hello">My Profile</h1>
+            <p>Manage your donor availability.</p>
+
+            <div id="profileDetails"></div>
+
+            <form id="profileForm">
+                <label>
+                    Last Donation Date
+                    <input name="last_donation" type="date">
+                </label>
+
+                <label class="check">
+                    <input name="available" type="checkbox">
+                    I am currently available to donate.
+                </label>
+
+                <label class="check">
+                    <input name="share_phone" type="checkbox">
+                    Allow my phone number to be shown to logged-in members.
+                </label>
+
+                <button type="submit" class="primary">Save Changes</button>
+
+                <button type="button" id="remove" class="danger">
+                    Delete My Account
+                </button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>♥ Blood Donor Finder | Donate Blood, Save Lives</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

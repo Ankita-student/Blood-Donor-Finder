@@ -1,0 +1,307 @@
+
+:root {
+    --red: #c11235;
+    --dark-red: #970d29;
+    --ink: #202536;
+    --muted: #697386;
+    --paper: #fff;
+    --background: #fff6f7;
+    --line: #e5dce0;
+    --green: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--background);
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--red);
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 9px 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav button:hover {
+    color: var(--red);
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: var(--muted);
+}
+
+.panel {
+    background: var(--paper);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    margin: 20px 0;
+}
+
+.panel h1,
+.panel h2 {
+    margin-top: 0;
+}
+
+.panel p {
+    color: var(--muted);
+}
+
+form {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+form > label:not(.check) {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+input,
+select,
+button {
+    font: inherit;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    accent-color: var(--red);
+}
+
+.blood-groups {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.blood-groups label {
+    cursor: pointer;
+    position: relative;
+}
+
+.blood-groups input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.blood-groups span {
+    display: block;
+    text-align: center;
+    padding: 15px 5px;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--red);
+}
+
+.blood-groups input:checked + span {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+.blood-groups input:focus-visible + span {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.primary {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary:hover {
+    background: var(--dark-red);
+}
+
+.danger {
+    background: white;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.results-section {
+    margin-top: 35px;
+}
+
+#results {
+    list-style: none;
+    padding: 0;
+}
+
+#results li {
+    background: white;
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 4px solid var(--red);
+}
+
+.donor-name {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.donor-info {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+#msg {
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#msg.success {
+    color: var(--green);
+}
+
+#profileDetails {
+    margin: 20px 0;
+    padding: 15px;
+    background: var(--background);
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .blood-groups {
+        gap: 6px;
+    }
+
+    .blood-groups span {
+        font-size: 19px;
+    }
+}
