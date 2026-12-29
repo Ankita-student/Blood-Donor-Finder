@@ -189,7 +189,3 @@ Computer Science and Engineering Student
 
 ---
 
-
-If you find this project useful, consider giving this repository a ⭐ on GitHub!
-
-**Made with ❤️ to help connect blood donors with people in need.**
