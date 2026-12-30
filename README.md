@@ -1,49 +1,78 @@
 # 🩸 Blood Donor Finder
 
-### Connecting Blood Donors with People in Need
+**A Full-Stack Blood Donation and Donor Finding Web Application**
 
-Blood Donor Finder is a full-stack web application designed to help people find available blood donors based on blood group and city. It provides a simple platform where donors can register, manage their profiles, and make their availability visible to people searching for blood donors.
+**🌐 Live Website:** [https://blood-donor-finder-052h.onrender.com](https://blood-donor-finder-052h.onrender.com)
 
-The goal is to make blood donor discovery easier, faster, and more accessible.
-
----
-
-## 🌟 Features
-
-- 🔍 **Search Blood Donors:** Find donors using blood group and city.
-- 🩸 **Blood Group Compatibility:** Search for compatible blood groups.
-- 👤 **Donor Registration:** Create an account and register as a blood donor.
-- 🔐 **Secure Authentication:** User login and registration using JWT authentication.
-- 🔒 **Password Protection:** Passwords are hashed using bcrypt.
-- 📋 **Donor Profile Management:** Update donor availability and personal profile information.
-- 📞 **Privacy Control:** Donors can choose whether to share their phone numbers.
-- 🚪 **Logout:** Securely log out of the donor account.
-- ❌ **Account Deletion:** Permanently delete a donor account.
-- 📱 **Responsive Interface:** User-friendly interface for different screen sizes.
+**📂 GitHub Repository:** [https://github.com/Ankita-student/Blood-Donor-Finder](https://github.com/Ankita-student/Blood-Donor-Finder)
 
 ---
 
-## 🛠️ Tech Stack
+Blood Donor Finder is a full-stack web application designed to help people find available blood donors based on their blood group and city.
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Frontend functionality |
-| Node.js | Backend runtime |
-| Express.js | Backend framework and REST APIs |
-| MongoDB Atlas | Cloud database |
-| Mongoose | Database modeling |
-| JWT | Authentication |
-| bcryptjs | Password hashing |
-| Git & GitHub | Version control |
+The application allows users to register as blood donors, log in to their accounts, search for compatible blood donors, and manage their donor profiles.
 
----
+It combines a responsive frontend with a Node.js and Express backend and MongoDB Atlas for storing donor information. JWT is used for user authentication, while bcryptjs helps protect user passwords.
+
+## ✨ Features
+
+- 🩸 **Donor Registration:** Register as a blood donor by providing personal information, blood group, and location.
+- 🔐 **User Login:** Securely log in using registered email and password.
+- 🔍 **Search Blood Donors:** Find available donors by selecting a blood group and entering a city.
+- 🧬 **Blood Group Compatibility:** Search for donors belonging to compatible blood groups.
+- 👤 **Donor Profile:** View and manage your donor account information.
+- 🟢 **Availability Status:** Update your availability to donate blood.
+- 📞 **Phone Number Privacy:** Control whether your phone number is visible to other users.
+- 🔑 **Password Security:** Store passwords securely using bcryptjs hashing.
+- 🚪 **Logout:** Log out of your account.
+- ❌ **Account Deletion:** Delete your donor account when required.
+- 📱 **Responsive Design:** Access the application across different screen sizes.
+- 🗄️ **Database Management:** Store and manage donor information using MongoDB Atlas.
+
+## 🛠️ Technologies Used
+
+### Frontend
+
+- HTML5: Website structure
+- CSS3: Styling and responsive design
+- JavaScript: Frontend functionality
+
+### Backend
+
+- Node.js: Backend runtime
+- Express.js: Backend framework and REST APIs
+- REST APIs
+
+### Database
+
+- MongoDB Atlas: Cloud database
+- Mongoose: Database modeling
+
+### Authentication and Security
+
+- JSON Web Token (JWT): Authentication
+- bcryptjs: Password hashing
+
+### Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- Nodemon
+
+### Deployment
+
+- Render
 
 ## 📂 Project Structure
 
 ```text
 Blood-Donor-Finder/
+│
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 │
 ├── backend/
 │   ├── config/
@@ -59,44 +88,37 @@ Blood-Donor-Finder/
 │   │   ├── authRoutes.js
 │   │   └── donorRoutes.js
 │   │
-│   ├── .env
 │   └── server.js
-│
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
 │
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
-
----
 
 ## ⚙️ Installation and Setup
 
 Follow these steps to run the project locally.
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Blood-Donor-Finder.git
+git clone https://github.com/Ankita-student/Blood-Donor-Finder.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the project directory
 
 ```bash
 cd Blood-Donor-Finder
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 4. Configure environment variables
 
 Create a `.env` file inside the `backend` folder.
 
@@ -108,84 +130,95 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Replace the MongoDB URI with your own MongoDB Atlas connection string and use a strong, private JWT secret.
+Replace `your_mongodb_connection_string` with your own MongoDB Atlas connection string and `your_secret_key` with a strong secret key.
 
-### 5. Start the Application
+**Important:** Never upload `.env` file or database credentials to GitHub.
 
-For development:
+### 5. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Or run:
+### 6. Open the application
 
-```bash
-npm start
-```
-
-### 6. Open in Browser
+Visit the following URL in your browser:
 
 ```text
 http://localhost:5000
 ```
 
----
-
 ## 🗄️ Database
 
-This application uses MongoDB Atlas to store donor information.
+MongoDB Atlas is used to store and manage donor information.
 
-Donor records include:
+The application stores information such as:
 
-- Name
+- Donor name
 - Email address
-- Password (hashed)
+- Hashed password
 - Phone number
 - Blood group
 - City
 - Age
-- Last donation date
+- Last blood donation date
 - Donor availability
-- Phone-sharing preference
+- Phone number sharing preference
 
----
+Mongoose is used to define the database schema and perform database operations.
 
-## 🔐 Security
+## 🔐 Authentication and Security
 
-- JWT-based authentication.
-- Password hashing with bcryptjs.
-- Protected API routes.
-- Environment variables for sensitive configuration.
-- Optional phone number visibility controlled by donors.
+The application includes authentication and security features to protect donor accounts.
 
----
+- JWT is used to authenticate registered users.
+- bcryptjs is used to hash passwords before storing them.
+- Protected routes prevent unauthorized access to account features.
+- Environment variables are used to store sensitive configuration.
+- Donors can control the visibility of their phone numbers.
 
+## 🌐 Backend API Endpoints
 
-## 🚀 Future Improvements
+The application uses REST APIs to handle user authentication, donor registration, profile management, and donor searches.
 
-- Email and SMS notifications for urgent blood requests.
-- Location-based donor search.
-- Donor request and response system.
-- Admin dashboard for donor management.
-- Blood donation history tracking.
-- Integration with maps for nearby donor discovery.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/register` | Register a new donor |
+| POST | `/api/login` | Log in to an account |
+| GET | `/api/me` | Retrieve the logged-in donor profile |
+| PUT | `/api/me` | Update donor profile information |
+| DELETE | `/api/me` | Delete the donor account |
+| GET | `/api/donors` | Search for available blood donors |
 
----
+## 🚀 Deployment
+
+The application is deployed using Render, while MongoDB Atlas is used as the cloud database.
+
+- **Hosting Platform:** Render
+- **Build Command:** `npm install`
+- **Start Command:** `npm run start`
+- **Database:** MongoDB Atlas
+- **Environment Variables:** `MONGO_URI`, `JWT_SECRET`
+
+**Live Application:** [https://blood-donor-finder-052h.onrender.com](https://blood-donor-finder-052h.onrender.com)
 
 ## 🎯 Project Objective
 
-The main objective of Blood Donor Finder is to build a simple and accessible platform that connects blood donors with people looking for compatible blood groups.
+The main objective of Blood Donor Finder is to develop a simple and user-friendly platform that helps connect blood donors with people searching for blood.
 
-This project demonstrates practical implementation of full-stack web development, REST API integration, database management, authentication, and frontend-backend communication.
+This project provides practical experience in full-stack web development, user authentication, REST API development, database management, frontend-backend integration, and cloud deployment.
 
----
+It also helped me understand how to build and deploy a complete web application using modern web technologies.
 
-## 👩‍💻 Developer
+## 👩‍💻 Author
 
 **Ankita Das**
 
-Computer Science and Engineering Student
+Computer Science and Engineering
+
+GitHub: [Ankita-student](https://github.com/Ankita-student)
+
+Project Repository: [Blood Donor Finder](https://github.com/Ankita-student/Blood-Donor-Finder)
 
 ---
 
